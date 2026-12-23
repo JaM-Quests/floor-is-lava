@@ -13,3 +13,17 @@ for (const r of results) { assert.equal(r.mode,r.level===10?'won':'clear'); asse
 assert.equal(vm.runInContext(`level=0;build(0);go();pause();mode`,ctx),'pause');
 assert.equal(vm.runInContext(`go();player.y=-1;update(.016);mode`,ctx),'dead');
 console.log('Pause, lava collision, all ten level transitions: PASS');
+const layouts=vm.runInContext(`names.map((name,n)=>{
+ level=n; build(n);
+ return {name,types:platforms.slice(0,-1).map(p=>p.type).join(' '),
+  valid:platforms.every(p=>{
+   const a=landingPoint(p);
+   return within(p,a.x,a.z,0)&&(p.type!=='donut'||!within(p,p.x,p.z));
+  }),
+  bounds:boxes.every(b=>[b.x,b.y,b.z,b.h,b.w,b.d,...b.c].every(Number.isFinite)&&!!meshes[b.shape])}
+})`,ctx);
+assert.equal(new Set(layouts.map(l=>l.types)).size,10);
+for(const l of layouts){assert.ok(l.valid&&l.bounds,l.name)}
+for(const type of ['table','chair','toast','donut']) assert.ok(layouts[1].types.split(' ').includes(type));
+assert.match(layouts[2].types,/bed cabinet bed/);
+console.log('Distinct courses, mesh data, landing points and doughnut holes: PASS');
