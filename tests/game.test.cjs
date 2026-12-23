@@ -27,3 +27,13 @@ for(const l of layouts){assert.ok(l.valid&&l.bounds,l.name)}
 for(const type of ['table','chair','toast','donut']) assert.ok(layouts[1].types.split(' ').includes(type));
 assert.match(layouts[2].types,/bed cabinet bed/);
 console.log('Distinct courses, mesh data, landing points and doughnut holes: PASS');
+const mockCanvas = new Proxy({
+ createImageData(w,h){return {data:new Uint8ClampedArray(w*h*4)}},
+ createLinearGradient(){return {addColorStop(){}}},
+ createRadialGradient(){return {addColorStop(){}}}
+},{get(target,key){return target[key]??(()=>{})}});
+ctx.document.createElement=()=>({getContext:()=>mockCanvas});
+ctx.mockCanvas=mockCanvas;
+vm.runInContext(`ctx=mockCanvas;canvas.width=640;canvas.height=360;
+ for(let i=0;i<10;i++){level=i;build(i);renderCanvas()}`,ctx);
+console.log('Canvas fallback rendering for all ten rooms: PASS');

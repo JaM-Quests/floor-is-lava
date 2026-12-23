@@ -447,7 +447,7 @@ function renderCanvas(){
  poly([[L,0,z],[L,0,0],[L,H,0],[L,H,z]],rgb(wallColor,.82,.06));
  poly([[-L,0,z],[L,0,z],[L,H,z],[-L,H,z]],rgb(wallColor,.66,.05));
  poly([[L,0,0],[-L,0,0],[-L,H,0],[L,H,0]],rgb(wallColor,.7,.04));
- if([0,2,7].includes(n))for(let side of [-1,1]){
+ if([0,2,7].includes(level))for(let side of [-1,1]){
   let x=side*(L-.01);poly([[x,3.72,0],[x,3.72,z],[x,H,z],[x,H,0]],'#c6b4a1');
   for(let i=0;i<9;i++){let yy=.22+i*.14;poly([[x,yy,0],[x,yy,z],[x,yy+.03,z],[x,yy+.03,0]],'#8f633f')}
  }
